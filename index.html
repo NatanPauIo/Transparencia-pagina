@@ -26,7 +26,7 @@
       header {
         background-color: var(--primary-blue);
         color: white;
-        padding: 3rem 1rem;
+        padding: 3rem 1rem 2rem 1rem;
         text-align: center;
         border-bottom: 6px solid var(--accent-yellow);
       }
@@ -41,6 +41,21 @@
         margin-top: 10px;
         font-size: 1.2rem;
         color: #d1d5db;
+        margin-bottom: 20px;
+      }
+
+      .event-meta {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        font-size: 0.9rem;
+        color: #a0aec0;
+        background: rgba(255,255,255,0.1);
+        padding: 10px;
+        border-radius: 8px;
+        max-width: 800px;
+        margin: 0 auto;
       }
 
       .container {
@@ -67,12 +82,8 @@
         border-top: 5px solid var(--primary-blue);
       }
 
-      .card.income {
-        border-top-color: var(--income-color);
-      }
-      .card.expense {
-        border-top-color: var(--expense-color);
-      }
+      .card.income { border-top-color: var(--income-color); }
+      .card.expense { border-top-color: var(--expense-color); }
 
       .card h3 {
         margin-top: 0;
@@ -88,18 +99,25 @@
         color: var(--text-dark);
       }
 
-      .card.income p {
-        color: var(--income-color);
-      }
-      .card.expense p {
-        color: var(--expense-color);
-      }
+      .card.income p { color: var(--income-color); }
+      .card.expense p { color: var(--expense-color); }
 
       h2 {
         color: var(--primary-blue);
         border-bottom: 2px solid var(--accent-yellow);
         padding-bottom: 0.5rem;
-        margin-top: 2.5rem;
+        margin-top: 3rem;
+        font-size: 1.8rem;
+      }
+
+      h3.sub-section {
+        color: #495057;
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+        font-size: 1.3rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
       }
 
       .table-responsive {
@@ -107,7 +125,7 @@
         background: white;
         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
         border-radius: 8px;
-        margin-bottom: 2rem;
+        margin-bottom: 1rem;
       }
 
       table {
@@ -116,9 +134,8 @@
         min-width: 700px;
       }
 
-      th,
-      td {
-        padding: 1rem;
+      th, td {
+        padding: 0.8rem 1rem;
         text-align: left;
         border-bottom: 1px solid #e9ecef;
       }
@@ -130,68 +147,45 @@
         white-space: nowrap;
       }
 
-      .category-header {
-        background-color: var(--category-bg);
-        font-weight: 700;
-        color: var(--primary-blue);
-        text-transform: uppercase;
-        font-size: 0.9rem;
-      }
+      tr:last-child td { border-bottom: none; }
+      tbody tr:not(.total-row):not(.bg-green-light):not(.bg-red-light):not(.bg-blue-dark):hover { background-color: #f1f3f5; }
 
-      tr:last-child td {
-        border-bottom: none;
-      }
-      
-      tbody tr:not(.category-header):not(.total-row):not(.bg-green-light):not(.bg-red-light):not(.bg-blue-dark):hover {
-        background-color: #f1f3f5;
-      }
-
-      .value-col {
-        text-align: right;
-        font-weight: 500;
-        white-space: nowrap;
-      }
+      .value-col { text-align: right; font-weight: 500; white-space: nowrap; }
+      .center-col { text-align: center; }
 
       .total-row {
+        background-color: #e2e8f0;
+        font-weight: bold;
+        color: var(--primary-blue);
+      }
+
+      .grand-total {
         background-color: var(--primary-blue);
         color: white;
         font-weight: bold;
+        font-size: 1.1rem;
       }
 
-      .subtotal-row {
-        background-color: #f8f9fa;
-        font-weight: bold;
-        font-style: italic;
-        color: #495057;
-      }
-
-      /* Classes de Cores para o Balanço Final */
+      /* Cores Balanço Final */
       .bg-green-light { background-color: #d4edda !important; }
       .bg-red-light { background-color: #f8d7da !important; }
       .bg-blue-dark { background-color: #0b132b !important; color: white; }
-      
       .text-green { color: #155724; font-weight: bold; }
       .text-red { color: #721c24; font-weight: bold; }
-      .font-bold { font-weight: bold; }
 
-      .tag {
-        font-size: 0.75rem;
-        background-color: var(--accent-yellow);
-        color: var(--primary-blue);
-        padding: 2px 8px;
-        border-radius: 12px;
-        margin-left: 10px;
-        font-weight: bold;
+      .signature-box {
+        border-bottom: 1px solid #333;
+        width: 200px;
+        display: inline-block;
+        margin-top: 15px;
       }
-      .tag-silver { background-color: #cbd5e1; }
-      .tag-bronze { background-color: #fca5a5; color: #7f1d1d; }
 
       footer {
         text-align: center;
         padding: 2rem;
         background-color: var(--primary-blue);
         color: white;
-        margin-top: 3rem;
+        margin-top: 4rem;
       }
     </style>
   </head>
@@ -199,16 +193,22 @@
     <header>
       <h1>Portal da Transparência</h1>
       <p>I Congresso Potiguar ABA/RN: Mulheres & Líderes</p>
+      <div class="event-meta">
+        <span><strong>Data:</strong> 11 de março de 2026</span>
+        <span><strong>Local:</strong> Majestic Hotel - Natal / RN</span>
+        <span><strong>Elaboração:</strong> Dez/2025 a Mar/2026</span>
+      </div>
     </header>
 
     <div class="container">
+      
       <div class="summary-cards">
         <div class="card income">
-          <h3>Total de Receitas</h3>
+          <h3>Total de Entradas</h3>
           <p>R$ 18.870,00</p>
         </div>
         <div class="card expense">
-          <h3>Despesas Confirmadas</h3>
+          <h3>Total de Despesas</h3>
           <p>R$ 14.836,34</p>
         </div>
         <div class="card">
@@ -217,7 +217,205 @@
         </div>
       </div>
 
-      <h2>Balanço Financeiro Final</h2>
+      <h2>2. Receitas (Entradas Financeiras)</h2>
+      
+      <h3 class="sub-section">2.1 Patrocínios e Apoios</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Patrocinador / Apoiador</th>
+              <th>Nível</th>
+              <th>Convidado por</th>
+              <th class="value-col">Valor (R$)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>01</td><td>Katarina Bessa Harmonização</td><td>Ouro</td><td>Bia Castro</td><td class="value-col">2.000,00</td></tr>
+            <tr><td>02</td><td>Remax Tur Imóveis</td><td>Ouro</td><td>Cynthia Cinara</td><td class="value-col">2.000,00</td></tr>
+            <tr><td>03</td><td>AWR Engenharia Solar</td><td>Prata</td><td>Bia Castro</td><td class="value-col">1.070,00</td></tr>
+            <tr><td>04</td><td>Cairo Advocacia</td><td>Prata</td><td>Cairo David</td><td class="value-col">1.070,00</td></tr>
+            <tr><td>05</td><td>Caio Fernandes Imóveis</td><td>Prata</td><td>Bia Castro</td><td class="value-col">1.070,00</td></tr>
+            <tr><td>06</td><td>Innovare Farmácia de Manipulação</td><td>Bronze</td><td>Bia Castro</td><td class="value-col">500,00</td></tr>
+            <tr><td>07</td><td>Vital Supermercados</td><td>Bronze</td><td>Bia Castro</td><td class="value-col">500,00</td></tr>
+            <tr><td>08</td><td>Prisma Construções</td><td>Bronze</td><td>Bia Castro</td><td class="value-col">530,00</td></tr>
+            <tr><td>09</td><td>Maurício Fagoni Advocacia</td><td>Bronze</td><td>Bia Castro</td><td class="value-col">530,00</td></tr>
+            <tr><td>10</td><td>Drenesse by Aisi</td><td>Bronze</td><td>Bia Castro</td><td class="value-col">530,00</td></tr>
+            <tr class="total-row"><td colspan="4">SUBTOTAL PATROCÍNIOS</td><td class="value-col">9.800,00</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-section">2.2 Inscrições</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Lote / Categoria</th>
+              <th class="center-col">Qtd.</th>
+              <th class="value-col">Valor Unit.</th>
+              <th class="value-col">Total (R$)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>01</td><td>Inscrições ABA - lote padrão</td><td class="center-col">31</td><td class="value-col">R$ 100,00</td><td class="value-col">3.100,00</td></tr>
+            <tr><td>02</td><td>Inscrições ABA - lote padrão</td><td class="center-col">3</td><td class="value-col">R$ 100,00</td><td class="value-col">300,00</td></tr>
+            <tr><td>03</td><td>Inscrições ABA - lote reduzido</td><td class="center-col">2</td><td class="value-col">R$ 70,00</td><td class="value-col">140,00</td></tr>
+            <tr><td>04</td><td>Baseado no credenciamento (R$ 170)</td><td class="center-col">9</td><td class="value-col">R$ 170,00</td><td class="value-col">1.530,00</td></tr>
+            <tr><td>05</td><td>Baseado no credenciamento (R$ 100)</td><td class="center-col">40</td><td class="value-col">R$ 100,00</td><td class="value-col">4.000,00</td></tr>
+            <tr class="total-row"><td colspan="4">SUBTOTAL INSCRIÇÕES</td><td class="value-col">9.070,00</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-responsive" style="margin-top: 1rem;">
+        <table>
+          <tr class="grand-total">
+            <td>TOTAL GERAL DE RECEITAS</td>
+            <td class="value-col">R$ 18.870,00</td>
+          </tr>
+        </table>
+      </div>
+
+      <h2>3. Despesas Confirmadas</h2>
+      
+      <h3 class="sub-section">3.1 Local / Espaço (Majestic Hotel)</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Descrição</th><th>Data</th><th>Resp.</th><th class="value-col">Valor (R$)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>01</td><td>Majestic Hotel - 1ª parcela (1/2)</td><td>09/01</td><td>Bia Castro</td><td class="value-col">2.097,15</td></tr>
+            <tr><td>02</td><td>Majestic Hotel - 2ª parcela (2/2)</td><td>25/02</td><td>ABA</td><td class="value-col">2.283,15</td></tr>
+            <tr><td>03</td><td>Água e café (10% consumo 1ª oferta)</td><td>04/03</td><td>Produtora</td><td class="value-col">18,60</td></tr>
+            <tr><td>04</td><td>Majestic - Consumo café, água e serviço</td><td>16/03</td><td>ABA</td><td class="value-col">1.289,20</td></tr>
+            <tr class="total-row"><td colspan="4">SUBTOTAL</td><td class="value-col">5.688,10</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-section">3.2 Alimentação</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Descrição</th><th>Data</th><th>Resp.</th><th class="value-col">Valor (R$)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>01</td><td>Barrinhas de Cereal e Club Social</td><td>07/03</td><td>Produtora</td><td class="value-col">329,52</td></tr>
+            <tr><td>02</td><td>Castanhas</td><td>07/03</td><td>Produtora</td><td class="value-col">432,19</td></tr>
+            <tr><td>03</td><td>Almoço da equipe 6 pessoas</td><td>11/03</td><td>Produtora</td><td class="value-col">345,33</td></tr>
+            <tr><td>04</td><td>Jantar da equipe 6 pessoas</td><td>11/03</td><td>Produtora</td><td class="value-col">504,13</td></tr>
+            <tr class="total-row"><td colspan="4">SUBTOTAL</td><td class="value-col">1.611,17</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-section">3.3 Comunicação / Gráfica / Convites</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Descrição</th><th>Data</th><th>Resp.</th><th class="value-col">Valor (R$)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>01</td><td>14 Convites físicos</td><td>10/02</td><td>Bia Castro</td><td class="value-col">56,00</td></tr>
+            <tr><td>02</td><td>14 Envelopes Azuis</td><td>10/02</td><td>Bia Castro</td><td class="value-col">21,00</td></tr>
+            <tr><td>03</td><td>10 Convites físicos</td><td>24/02</td><td>Bia Castro</td><td class="value-col">50,00</td></tr>
+            <tr><td>04</td><td>03 Cartazes</td><td>25/02</td><td>Bia Castro</td><td class="value-col">60,00</td></tr>
+            <tr><td>05</td><td>03 Cartazes</td><td>02/03</td><td>Bia Castro</td><td class="value-col">24,00</td></tr>
+            <tr><td>06</td><td>10 Convites físicos</td><td>02/03</td><td>Bia Castro</td><td class="value-col">50,00</td></tr>
+            <tr><td>07</td><td>25 Envelopes amarelos</td><td>02/03</td><td>Bia Castro</td><td class="value-col">25,00</td></tr>
+            <tr><td>08</td><td>2 Banners e tripés - 1ª parcela</td><td>06/03</td><td>Bia Castro</td><td class="value-col">244,00</td></tr>
+            <tr><td>09</td><td>Impressos 084 (Cartaz, cordéis, marca-páginas)</td><td>06/03</td><td>Produtora</td><td class="value-col">153,50</td></tr>
+            <tr><td>10</td><td>Banners e tripés - 2ª parcela</td><td>09/03</td><td>Produtora</td><td class="value-col">244,00</td></tr>
+            <tr><td>11</td><td>Impressos 084 (Certificados, reservados, tempo)</td><td>09/03</td><td>Produtora</td><td class="value-col">280,50</td></tr>
+            <tr><td>12</td><td>Impressos 084 - Placas de mesa</td><td>10/03</td><td>Produtora</td><td class="value-col">18,00</td></tr>
+            <tr class="total-row"><td colspan="4">SUBTOTAL</td><td class="value-col">1.226,00</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-section">3.4 Brindes e Identificação</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Descrição</th><th>Data</th><th>Resp.</th><th class="value-col">Valor (R$)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>01</td><td>Ecobags MP personalizadas - 1ª remessa</td><td>27/02</td><td>Bia/Prod</td><td class="value-col">890,00</td></tr>
+            <tr><td>02</td><td>Canetas MP personalizadas - 1ª parcela</td><td>05/03</td><td>Bia Castro</td><td class="value-col">136,50</td></tr>
+            <tr><td>03</td><td>Canetas MP personalizadas - 2ª parcela</td><td>10/03</td><td>Produtora</td><td class="value-col">136,50</td></tr>
+            <tr><td>04</td><td>Ecobags Identifix</td><td>10/03</td><td>Produtora</td><td class="value-col">120,00</td></tr>
+            <tr><td>05</td><td>Pulseiras de identificação</td><td>10/03</td><td>Produtora</td><td class="value-col">63,48</td></tr>
+            <tr class="total-row"><td colspan="4">SUBTOTAL</td><td class="value-col">1.346,48</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-section">3.5 Homenagens e Troféus</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Descrição</th><th>Data</th><th>Resp.</th><th class="value-col">Valor (R$)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>01</td><td>35 Bonecas G (Costureira Leidinha)</td><td>23/02</td><td>Bia Castro</td><td class="value-col">700,00</td></tr>
+            <tr><td>02</td><td>120 Bonecas P (Costureira Nilza)</td><td>20/02</td><td>Bia Castro</td><td class="value-col">600,00</td></tr>
+            <tr><td>03</td><td>Envio das Bonecas P</td><td>24/02</td><td>Bia Castro</td><td class="value-col">82,49</td></tr>
+            <tr><td>04</td><td>6 Troféus - 1ª parcela</td><td>05/03</td><td>Bia Castro</td><td class="value-col">175,00</td></tr>
+            <tr><td>05</td><td>6 Troféus - 2ª parcela</td><td>10/03</td><td>Produtora</td><td class="value-col">245,00</td></tr>
+            <tr><td>06</td><td>1 Chapéu Cangaceiro</td><td>10/03</td><td>Produtora</td><td class="value-col">110,00</td></tr>
+            <tr><td>07</td><td>6 Flores - Homenagem</td><td>11/03</td><td>Produtora</td><td class="value-col">90,00</td></tr>
+            <tr><td>08</td><td>6 Flores - Entrega</td><td>11/03</td><td>Produtora</td><td class="value-col">25,00</td></tr>
+            <tr class="total-row"><td colspan="4">SUBTOTAL</td><td class="value-col">2.027,90</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-section">3.6 Pessoal e Honorários</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Descrição / Funcionário</th><th>Data</th><th>Resp.</th><th class="value-col">Valor (R$)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>01</td><td>Fotógrafa - 1ª parcela</td><td>20/02</td><td>Bia Castro</td><td class="value-col">700,00</td></tr>
+            <tr><td>02</td><td>Fotógrafa - 2ª parcela</td><td>05/03</td><td>Bia Castro</td><td class="value-col">700,00</td></tr>
+            <tr><td>03</td><td>Ajuda de custo - parceria Mary Kay</td><td>10/03</td><td>Produtora</td><td class="value-col">30,00</td></tr>
+            <tr><td>04</td><td>Cerimonialista Ana Catarina Fernandes</td><td>12/03</td><td>Bia Castro</td><td class="value-col">700,00</td></tr>
+            <tr class="total-row"><td colspan="4">SUBTOTAL</td><td class="value-col">2.130,00</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-section">3.7 Logística e Transporte</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Descrição</th><th>Data</th><th>Resp.</th><th class="value-col">Valor (R$)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>01</td><td>Transfer equipe São Miguel do Gostoso > Majestic</td><td>11/03</td><td>Produtora</td><td class="value-col">600,00</td></tr>
+            <tr><td>02</td><td>Motoboy Suplementos - entrega brindes</td><td>10/03</td><td>Bia Castro</td><td class="value-col">13,00</td></tr>
+            <tr><td>03</td><td>Motoboy Adega Farret - entrega brinde</td><td>10/03</td><td>Produtora</td><td class="value-col">12,00</td></tr>
+            <tr><td>04</td><td>Ubers Produtora (07 a 11/03)</td><td>Vários</td><td>Produtora</td><td class="value-col">181,69</td></tr>
+            <tr class="total-row"><td colspan="4">SUBTOTAL</td><td class="value-col">806,69</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-responsive" style="margin-top: 1rem;">
+        <table>
+          <tr class="grand-total">
+            <td>TOTAL GERAL DE DESPESAS CONFIRMADAS</td>
+            <td class="value-col">R$ 14.836,34</td>
+          </tr>
+        </table>
+      </div>
+
+      <h2>5. Balanço Financeiro Final</h2>
       <div class="table-responsive">
         <table>
           <thead>
@@ -228,181 +426,64 @@
           </thead>
           <tbody>
             <tr>
-              <td>(+) Patrocínios e Apoios</td>
+              <td>Patrocínios e Apoios</td>
               <td class="value-col text-green">R$ 9.800,00</td>
             </tr>
             <tr>
-              <td>(+) Inscrições e Ingressos</td>
+              <td>Inscrições e Ingressos</td>
               <td class="value-col text-green">R$ 9.070,00</td>
             </tr>
             <tr class="bg-green-light font-bold">
-              <td>(=) TOTAL DE ENTRADAS</td>
+              <td>TOTAL DE ENTRADAS</td>
               <td class="value-col text-green">R$ 18.870,00</td>
             </tr>
             <tr><td colspan="2" style="background: white; padding: 0.5rem; border: none;"></td></tr>
             <tr class="bg-red-light font-bold">
-              <td>(–) Despesas Confirmadas</td>
+              <td>Despesas</td>
               <td class="value-col text-red">R$ 14.836,34</td>
             </tr>
             <tr class="bg-blue-dark font-bold">
-              <td>(=) SALDO FINAL APURADO</td>
+              <td>SALDO FINAL</td>
               <td class="value-col">R$ 4.033,66</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>1. Detalhamento de Receitas</h2>
+      <h2>6. Declaração e Assinaturas</h2>
       <div class="table-responsive">
         <table>
           <thead>
             <tr>
-              <th>Descrição / Origem</th>
-              <th>Quantidade / Nível</th>
-              <th class="value-col">Valor (R$)</th>
+              <th>Cargo / Função</th>
+              <th>Nome Completo</th>
+              <th class="center-col">Data</th>
+              <th class="center-col">Assinatura</th>
             </tr>
           </thead>
           <tbody>
-            <tr class="category-header"><td colspan="3">1.1 Patrocínios e Apoios</td></tr>
             <tr>
-              <td>Katarina Bessa Harmonização</td>
-              <td>Cota Ouro <span class="tag">Ouro</span></td>
-              <td class="value-col">2.000,00</td>
-            </tr>
-            <tr>
-              <td>Remax Tur Imóveis</td>
-              <td>Cota Ouro <span class="tag">Ouro</span></td>
-              <td class="value-col">2.000,00</td>
+              <td>Diretora Executiva</td>
+              <td>Bianca Andrade de Castro</td>
+              <td class="center-col">___/___/2026</td>
+              <td class="center-col"><div class="signature-box"></div></td>
             </tr>
             <tr>
-              <td>AWR Engenharia Solar</td>
-              <td>Cota Prata <span class="tag tag-silver">Prata</span></td>
-              <td class="value-col">1.070,00</td>
-            </tr>
-            <tr>
-              <td>Cairo Advocacia</td>
-              <td>Cota Prata <span class="tag tag-silver">Prata</span></td>
-              <td class="value-col">1.070,00</td>
-            </tr>
-            <tr>
-              <td>Caio Fernandes Imóveis</td>
-              <td>Cota Prata <span class="tag tag-silver">Prata</span></td>
-              <td class="value-col">1.070,00</td>
-            </tr>
-            <tr>
-              <td>Innovare Farmácia de Manipulação</td>
-              <td>Cota Bronze <span class="tag tag-bronze">Bronze</span></td>
-              <td class="value-col">500,00</td>
-            </tr>
-            <tr>
-              <td>Vital Supermercados</td>
-              <td>Cota Bronze <span class="tag tag-bronze">Bronze</span></td>
-              <td class="value-col">500,00</td>
-            </tr>
-            <tr>
-              <td>Prisma Construções</td>
-              <td>Cota Bronze <span class="tag tag-bronze">Bronze</span></td>
-              <td class="value-col">530,00</td>
-            </tr>
-            <tr>
-              <td>Maurício Fagoni Advocacia</td>
-              <td>Cota Bronze <span class="tag tag-bronze">Bronze</span></td>
-              <td class="value-col">530,00</td>
-            </tr>
-            <tr>
-              <td>Drenesse by Aisi</td>
-              <td>Cota Bronze <span class="tag tag-bronze">Bronze</span></td>
-              <td class="value-col">530,00</td>
-            </tr>
-            <tr class="subtotal-row">
-              <td colspan="2">Subtotal Patrocínios</td>
-              <td class="value-col">9.800,00</td>
-            </tr>
-
-            <tr class="category-header"><td colspan="3">1.2 Inscrições</td></tr>
-            <tr>
-              <td>Inscrições ABA - Lote Padrão (R$ 100,00)</td>
-              <td>31 inscritos</td>
-              <td class="value-col">3.100,00</td>
-            </tr>
-            <tr>
-              <td>Inscrições ABA - Lote Padrão (R$ 100,00)</td>
-              <td>3 inscritos</td>
-              <td class="value-col">300,00</td>
-            </tr>
-            <tr>
-              <td>Inscrições ABA - Lote Reduzido (R$ 70,00)</td>
-              <td>2 inscritos</td>
-              <td class="value-col">140,00</td>
-            </tr>
-            <tr>
-              <td>Inscrições (Base credenciamento - R$ 170,00)</td>
-              <td>9 inscritos</td>
-              <td class="value-col">1.530,00</td>
-            </tr>
-            <tr>
-              <td>Inscrições (Base credenciamento - R$ 100,00)</td>
-              <td>40 inscritos</td>
-              <td class="value-col">4.000,00</td>
-            </tr>
-            <tr class="subtotal-row">
-              <td colspan="2">Subtotal Inscrições</td>
-              <td class="value-col">9.070,00</td>
+              <td>Produtora Iniciall</td>
+              <td>Renata Jovita Granze Frescura</td>
+              <td class="center-col">___/___/2026</td>
+              <td class="center-col"><div class="signature-box"></div></td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>2. Resumo de Despesas Confirmadas</h2>
-      <div class="table-responsive">
-        <table>
-          <thead>
-            <tr>
-              <th>Categoria de Custo</th>
-              <th class="value-col">Valor (R$)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>3.1 Local / Espaço (Majestic Hotel)</td>
-              <td class="value-col">5.688,10</td>
-            </tr>
-            <tr>
-              <td>3.2 Alimentação</td>
-              <td class="value-col">1.611,17</td>
-            </tr>
-            <tr>
-              <td>3.3 Comunicação / Gráfica / Convites</td>
-              <td class="value-col">1.226,00</td>
-            </tr>
-            <tr>
-              <td>3.4 Brindes e Identificação</td>
-              <td class="value-col">1.346,48</td>
-            </tr>
-            <tr>
-              <td>3.5 Homenagens e Troféus</td>
-              <td class="value-col">2.027,90</td>
-            </tr>
-            <tr>
-              <td>3.6 Pessoal e Honorários</td>
-              <td class="value-col">2.130,00</td>
-            </tr>
-            <tr>
-              <td>3.7 Logística e Transporte</td>
-              <td class="value-col">806,69</td>
-            </tr>
-            <tr class="total-row">
-              <td>TOTAL GERAL DE DESPESAS CONFIRMADAS</td>
-              <td class="value-col">14.836,34</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
     </div>
 
     <footer>
       <p>
-        Documento gerado para fins de prestação de contas do I Congresso Potiguar ABA/RN: Mulheres & Líderes. Arquivo mantido para consulta.
+        Documento Oficial gerado para fins de prestação de contas do I Congresso Potiguar ABA/RN: Mulheres & Líderes. <br>
+        Este documento deve ser arquivado por no mínimo 5 anos e disponibilizado mediante solicitação formal.
       </p>
     </footer>
   </body>
