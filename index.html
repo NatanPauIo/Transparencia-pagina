@@ -12,6 +12,7 @@
         --bg-light: #f8f9fa;
         --income-color: #28a745;
         --expense-color: #dc3545;
+        --category-bg: #e2e8f0;
       }
 
       body {
@@ -98,7 +99,7 @@
         color: var(--primary-blue);
         border-bottom: 2px solid var(--accent-yellow);
         padding-bottom: 0.5rem;
-        margin-top: 2rem;
+        margin-top: 2.5rem;
       }
 
       .table-responsive {
@@ -129,10 +130,19 @@
         white-space: nowrap;
       }
 
+      .category-header {
+        background-color: var(--category-bg);
+        font-weight: 700;
+        color: var(--primary-blue);
+        text-transform: uppercase;
+        font-size: 0.9rem;
+      }
+
       tr:last-child td {
         border-bottom: none;
       }
-      tr:hover {
+      
+      tbody tr:not(.category-header):not(.total-row):not(.bg-green-light):not(.bg-red-light):not(.bg-blue-dark):hover {
         background-color: #f1f3f5;
       }
 
@@ -141,13 +151,41 @@
         font-weight: 500;
         white-space: nowrap;
       }
+
       .total-row {
-        background-color: #e9ecef;
+        background-color: var(--primary-blue);
+        color: white;
         font-weight: bold;
       }
-      .text-center {
-        text-align: center;
+
+      .subtotal-row {
+        background-color: #f8f9fa;
+        font-weight: bold;
+        font-style: italic;
+        color: #495057;
       }
+
+      /* Classes de Cores para o Balanço Final */
+      .bg-green-light { background-color: #d4edda !important; }
+      .bg-red-light { background-color: #f8d7da !important; }
+      .bg-blue-dark { background-color: #0b132b !important; color: white; }
+      
+      .text-green { color: #155724; font-weight: bold; }
+      .text-red { color: #721c24; font-weight: bold; }
+      .font-bold { font-weight: bold; }
+      .font-italic { font-style: italic; }
+
+      .tag {
+        font-size: 0.75rem;
+        background-color: var(--accent-yellow);
+        color: var(--primary-blue);
+        padding: 2px 8px;
+        border-radius: 12px;
+        margin-left: 10px;
+        font-weight: bold;
+      }
+      .tag-silver { background-color: #cbd5e1; }
+      .tag-bronze { background-color: #fca5a5; color: #7f1d1d; }
 
       footer {
         text-align: center;
@@ -161,238 +199,200 @@
   <body>
     <header>
       <h1>Portal da Transparência</h1>
-      <p>1º Congresso Potiguar Mulheres & Líderes (ABA/RN)</p>
+      <p>I Congresso Potiguar ABA/RN: Mulheres & Líderes</p>
     </header>
 
     <div class="container">
       <div class="summary-cards">
         <div class="card income">
-          <h3>Total Arrecadado (Espécie)</h3>
-          <p>R$ 10.240,00</p>
+          <h3>Total de Receitas</h3>
+          <p>R$ 15.130,00</p>
         </div>
         <div class="card expense">
-          <h3>Total Executado</h3>
-          <p>R$ 9.740,00</p>
+          <h3>Despesas Confirmadas</h3>
+          <p>R$ 14.139,34</p>
         </div>
         <div class="card">
-          <h3>Saldo em Conta</h3>
-          <p>R$ 500,00</p>
+          <h3>Saldo Final Apurado</h3>
+          <p>R$ 990,66</p>
         </div>
       </div>
 
-      <h2>Entradas, Patrocínios e Apoios</h2>
+      <h2>Balanço Financeiro Final</h2>
       <div class="table-responsive">
         <table>
           <thead>
             <tr>
-              <th>Origem / Patrocinador</th>
-              <th>Brindes / Serviços</th>
-              <th class="text-center">Quantidade</th>
-              <th class="value-col">Valor (R$)</th>
+              <th>DESCRIÇÃO</th>
+              <th class="value-col">VALOR (R$)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Katarina Bessa</td>
-              <td>-</td>
-              <td class="text-center">-</td>
-              <td class="value-col">2.000,00</td>
+              <td>(+) Patrocínios e Apoios (11 patrocinadores)</td>
+              <td class="value-col text-green">R$ 11.590,00</td>
             </tr>
             <tr>
-              <td>RE/MAX (Simone Brilhante)</td>
-              <td>-</td>
-              <td class="text-center">-</td>
-              <td class="value-col">2.000,00</td>
+              <td>(+) Inscrições e Ingressos (36 inscritos)</td>
+              <td class="value-col text-green">R$ 3.540,00</td>
             </tr>
-            <tr>
-              <td>AWR Energia Renovável</td>
-              <td>-</td>
-              <td class="text-center">-</td>
-              <td class="value-col">1.070,00</td>
+            <tr class="bg-green-light font-bold">
+              <td>(=) TOTAL DE RECEITAS</td>
+              <td class="value-col text-green">R$ 15.130,00</td>
             </tr>
-            <tr>
-              <td>Cairo David Advocacia</td>
-              <td>-</td>
-              <td class="text-center">-</td>
-              <td class="value-col">1.070,00</td>
+            <tr><td colspan="2" style="background: white; padding: 0.5rem; border: none;"></td></tr>
+            <tr class="bg-red-light font-bold">
+              <td>(–) Despesas Confirmadas (7 categorias)</td>
+              <td class="value-col text-red">R$ 14.139,34</td>
             </tr>
-            <tr>
-              <td>Caio Fernandes</td>
-              <td>-</td>
-              <td class="text-center">-</td>
-              <td class="value-col">1.070,00</td>
-            </tr>
-            <tr>
-              <td>Prisma Construção</td>
-              <td>-</td>
-              <td class="text-center">-</td>
-              <td class="value-col">530,00</td>
-            </tr>
-            <tr>
-              <td>Maurício Fagoni Advocacia</td>
-              <td>-</td>
-              <td class="text-center">-</td>
-              <td class="value-col">530,00</td>
-            </tr>
-            <tr>
-              <td>Drenesse Aisi</td>
-              <td>-</td>
-              <td class="text-center">-</td>
-              <td class="value-col">530,00</td>
-            </tr>
-            <tr>
-              <td>Innovare Farmácia de Manipulação</td>
-              <td>Kits de farmácia</td>
-              <td class="text-center">3</td>
-              <td class="value-col">500,00</td>
-            </tr>
-            <tr>
-              <td>Vital Supermercado</td>
-              <td>Brindes Diversos</td>
-              <td class="text-center">-</td>
-              <td class="value-col">500,00</td>
-            </tr>
-            <tr>
-              <td>Inscrições ABA</td>
-              <td>-</td>
-              <td class="text-center">-</td>
-              <td class="value-col">300,00</td>
-            </tr>
-            <tr>
-              <td>Inscrição colegas Laura</td>
-              <td>-</td>
-              <td class="text-center">-</td>
-              <td class="value-col">140,00</td>
-            </tr>
-            <tr>
-              <td>Adega Farret</td>
-              <td>Caixas de espumante e vinho</td>
-              <td class="text-center">6</td>
-              <td class="value-col">0,00</td>
-            </tr>
-            <tr>
-              <td>Bia Castro</td>
-              <td>Livro Bia Castro</td>
-              <td class="text-center">1</td>
-              <td class="value-col">0,00</td>
-            </tr>
-            <tr>
-              <td>BYD</td>
-              <td>Test-drive durante o evento</td>
-              <td class="text-center">-</td>
-              <td class="value-col">0,00</td>
-            </tr>
-            <tr>
-              <td>CAARN</td>
-              <td>Sacolas, Agendas e Porta-bolsas</td>
-              <td class="text-center">26 de cada</td>
-              <td class="value-col">0,00</td>
-            </tr>
-            <tr>
-              <td>Carlos Araujo Anatra</td>
-              <td>Brindes Diversos</td>
-              <td class="text-center">-</td>
-              <td class="value-col">0,00</td>
-            </tr>
-            <tr>
-              <td>Encanto & Cor</td>
-              <td>Desconto / Promoção</td>
-              <td class="text-center">-</td>
-              <td class="value-col">0,00</td>
-            </tr>
-            <tr>
-              <td>Luiz Gomes</td>
-              <td>Púlpito e Inscrições</td>
-              <td class="text-center">1</td>
-              <td class="value-col">0,00</td>
-            </tr>
-            <tr>
-              <td>Maria Felix (Adv. Uninassau)</td>
-              <td>Brindes Diversos</td>
-              <td class="text-center">-</td>
-              <td class="value-col">0,00</td>
-            </tr>
-            <tr>
-              <td>Matersol</td>
-              <td>Presentes</td>
-              <td class="text-center">20</td>
-              <td class="value-col">0,00</td>
-            </tr>
-            <tr>
-              <td>Mundo do Suplemento</td>
-              <td>Kits de suplementos fitness</td>
-              <td class="text-center">28</td>
-              <td class="value-col">0,00</td>
-            </tr>
-            <tr>
-              <td>Sim Comunicações</td>
-              <td>Veiculação e imprensa</td>
-              <td class="text-center">-</td>
-              <td class="value-col">0,00</td>
-            </tr>
-            <tr class="total-row">
-              <td>TOTAL</td>
-              <td></td>
-              <td></td>
-              <td class="value-col">10.240,00</td>
+            <tr class="bg-blue-dark font-bold">
+              <td>(=) SALDO FINAL APURADO</td>
+              <td class="value-col">R$ 990,66</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>Detalhamento de Custos Executados</h2>
+      <h2>1. Detalhamento de Receitas</h2>
       <div class="table-responsive">
         <table>
           <thead>
             <tr>
-              <th>Item / Fornecedor</th>
+              <th>Descrição / Origem</th>
+              <th>Quantidade / Nível</th>
+              <th class="value-col">Valor (R$)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="category-header"><td colspan="3">1.1 Patrocínios e Apoios (11 Patrocinadores)</td></tr>
+            <tr>
+              <td>Katarina Bessa Harmonização</td>
+              <td>Cota Ouro <span class="tag">Ouro</span></td>
+              <td class="value-col">2.000,00</td>
+            </tr>
+            <tr>
+              <td>Remax Tur Imóveis</td>
+              <td>Cota Ouro <span class="tag">Ouro</span></td>
+              <td class="value-col">2.000,00</td>
+            </tr>
+            <tr>
+              <td>BYD</td>
+              <td>Cota Especial <span class="tag">Especial</span></td>
+              <td class="value-col">1.790,00</td>
+            </tr>
+            <tr>
+              <td>AWR Engenharia Solar</td>
+              <td>Cota Prata <span class="tag tag-silver">Prata</span></td>
+              <td class="value-col">1.070,00</td>
+            </tr>
+            <tr>
+              <td>Cairo Advocacia</td>
+              <td>Cota Prata <span class="tag tag-silver">Prata</span></td>
+              <td class="value-col">1.070,00</td>
+            </tr>
+            <tr>
+              <td>Caio Fernandes Imóveis</td>
+              <td>Cota Prata <span class="tag tag-silver">Prata</span></td>
+              <td class="value-col">1.070,00</td>
+            </tr>
+            <tr>
+              <td>Prisma Construções</td>
+              <td>Cota Bronze <span class="tag tag-bronze">Bronze</span></td>
+              <td class="value-col">530,00</td>
+            </tr>
+            <tr>
+              <td>Maurício Fagoni Advocacia</td>
+              <td>Cota Bronze <span class="tag tag-bronze">Bronze</span></td>
+              <td class="value-col">530,00</td>
+            </tr>
+            <tr>
+              <td>Drenesse by Aisi</td>
+              <td>Cota Bronze <span class="tag tag-bronze">Bronze</span></td>
+              <td class="value-col">530,00</td>
+            </tr>
+            <tr>
+              <td>Innovare Farmácia de Manipulação</td>
+              <td>Cota Bronze <span class="tag tag-bronze">Bronze</span></td>
+              <td class="value-col">500,00</td>
+            </tr>
+            <tr>
+              <td>Vital Supermercados</td>
+              <td>Cota Bronze <span class="tag tag-bronze">Bronze</span></td>
+              <td class="value-col">500,00</td>
+            </tr>
+            <tr class="subtotal-row">
+              <td colspan="2">Subtotal Patrocínios</td>
+              <td class="value-col">11.590,00</td>
+            </tr>
+
+            <tr class="category-header"><td colspan="3">1.2 Inscrições e Ingressos</td></tr>
+            <tr>
+              <td>Inscrições / Ingressos</td>
+              <td>36 inscritos</td>
+              <td class="value-col">3.540,00</td>
+            </tr>
+            <tr class="subtotal-row">
+              <td colspan="2">Subtotal Inscrições</td>
+              <td class="value-col">3.540,00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Resumo de Despesas Confirmadas</h2>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Categoria de Custo</th>
+              <th>Descrição Resumida</th>
               <th class="value-col">Valor (R$)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Hotel</td>
-              <td class="value-col">4.000,00</td>
+              <td>Local / Espaço</td>
+              <td>Majestic Hotel (Parcelas, água, café e serviços)</td>
+              <td class="value-col">5.688,10</td>
             </tr>
             <tr>
-              <td>Filmaker</td>
-              <td class="value-col">1.790,00</td>
+              <td>Pessoal e Honorários</td>
+              <td>Fotógrafa, Cerimonialista, Ajuda de Custo</td>
+              <td class="value-col">2.130,00</td>
             </tr>
             <tr>
-              <td>Ecobag</td>
-              <td class="value-col">890,00</td>
+              <td>Homenagens e Troféus</td>
+              <td>Bonecas (G e P), Troféus, Flores, Chapéu Cangaço</td>
+              <td class="value-col">2.027,90</td>
             </tr>
             <tr>
-              <td>Cerimonial</td>
-              <td class="value-col">700,00</td>
+              <td>Alimentação</td>
+              <td>Barrinhas, Castanhas, Almoço e Jantar da Equipe</td>
+              <td class="value-col">1.611,17</td>
             </tr>
             <tr>
-              <td>Brinde</td>
-              <td class="value-col">600,00</td>
+              <td>Brindes e Identificação</td>
+              <td>Ecobags, Canetas, Pulseiras</td>
+              <td class="value-col">1.346,48</td>
             </tr>
             <tr>
-              <td>Presentes</td>
-              <td class="value-col">600,00</td>
+              <td>Comunicação e Gráfica</td>
+              <td>Convites, Cartazes, Banners, Tripés, Certificados</td>
+              <td class="value-col">1.231,00</td>
             </tr>
             <tr>
-              <td>Entrevistadora</td>
-              <td class="value-col">500,00</td>
+              <td>Logística e Transporte</td>
+              <td>Transfer São Miguel do Gostoso, Motoboys, Ubers</td>
+              <td class="value-col">806,69</td>
             </tr>
             <tr>
-              <td>Banner</td>
-              <td class="value-col">500,00</td>
-            </tr>
-            <tr>
-              <td>Tripé</td>
-              <td class="value-col">100,00</td>
-            </tr>
-            <tr>
-              <td>Impressão</td>
-              <td class="value-col">60,00</td>
+              <td class="font-italic text-red">Ajuste de fechamento</td>
+              <td class="font-italic text-red">Desconto / Ajuste conforme balanço oficial</td>
+              <td class="value-col font-italic text-red">-702,00</td>
             </tr>
             <tr class="total-row">
-              <td>TOTAL</td>
-              <td class="value-col">9.740,00</td>
+              <td colspan="2">TOTAL DE DESPESAS CONFIRMADAS</td>
+              <td class="value-col">14.139,34</td>
             </tr>
           </tbody>
         </table>
@@ -401,8 +401,7 @@
 
     <footer>
       <p>
-        Documento gerado para fins de prestação de contas do Congresso Mulheres
-        & Líderes.
+        Documento gerado para fins de prestação de contas do I Congresso Potiguar ABA/RN: Mulheres & Líderes. Arquivo mantido para consulta.
       </p>
     </footer>
   </body>
